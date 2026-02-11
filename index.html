@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welyo - Dzień Doceniania 💜</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        
+        h1 {
+            color: #764ba2;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .card-display {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 15px;
+            padding: 30px;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .card-text {
+            color: white;
+            font-size: 1.3em;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+        
+        .placeholder {
+            color: rgba(255,255,255,0.8);
+            font-style: italic;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .animate {
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .footer {
+            margin-top: 30px;
+            color: #999;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 1.5em;
+            }
+            
+            .card-text {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💜 Dzień Doceniania 💜</h1>
+        <p class="subtitle">Wylosuj swoją karteczkę z podziękowaniem</p>
+        
+        <div class="card-display" id="cardDisplay">
+            <p class="card-text placeholder">Kliknij przycisk, aby wylosować swoją karteczkę!</p>
+        </div>
+        
+        <button onclick="drawCard()">🎲 Wylosuj karteczkę</button>
+        
+        <p class="footer">Welyo • Appreciation Day • 14.02.2026</p>
+    </div>
+
+    <script>
+        const cards = [
+            // Polish cards (16)
+            "Dziękuję, że jesteś częścią naszego teamu. Twoja energia robi różnicę! 💜",
+            "Doceniamy to, co wnosisz do Welyo każdego dnia!",
+            "Cieszę się, że pracujemy razem. Jesteś ważną częścią zespołu!",
+            "Twoja praca ma znaczenie. Dziękujemy!",
+            "Twoje zaangażowanie nie pozostaje niezauważone. Dzięki!",
+            "Fajnie, że jesteś w naszym teamie 💜",
+            "We appreciate you. Naprawdę! 💜",
+            "We're lucky to work with you. Dziękujemy!",
+            "We see what you do. We appreciate it. Thank you! 💜",
+            "We make a great team 💜",
+            "Lubię Cię bardziej niż biurowe WiFi 💜",
+            "Jesteś lepszy/a niż piątkowe popołudnie!",
+            "Jesteś jak wolny piątek – bezcenny/a! 💜",
+            "Jesteś cenniejszy/a niż wolna sala konferencyjna o 14:00!",
+            "Walentynki? My wolimy docenianie! Dziękujemy, że jesteś z nami 💜",
+            "Welyo to my wszyscy – i Ty jesteś ważną częścią tego \"my\". Dziękujemy!",
+            
+            // English cards (30)
+            "Thank you for being part of our team. Your energy makes a difference! 💜",
+            "We appreciate what you bring to Welyo every day!",
+            "Your work matters. We're glad you're here!",
+            "You're appreciated today and every day. Thank you for being you!",
+            "Thanks for everything you do. You make a difference!",
+            "Your contribution doesn't go unnoticed. We appreciate you!",
+            "You bring something special to our team. Thank you!",
+            "Your effort and dedication are truly valued. Thanks for being you! 💜",
+            "Thank you for making Welyo a better place every day!",
+            "Your positive impact is felt. Thank you!",
+            "We appreciate you. Simple as that. 💜",
+            "We're lucky to have you here. Thank you!",
+            "We see your effort. We value your work. Thank you! 💜",
+            "We make a great team – and you're part of it!",
+            "We notice. We care. We appreciate you. 💜",
+            "We're grateful for what you bring every day!",
+            "I appreciate you more than office WiFi 💜",
+            "You're better than a Friday afternoon!",
+            "You're much more reliable than the coffee machine ☕",
+            "You're like a free Friday – priceless! 💜",
+            "Better than finding an empty meeting room!",
+            "More valuable than working AC in summer!",
+            "You're the 'Reply All' we actually wanted 💜",
+            "Better than a fully charged laptop battery!",
+            "Thanks for being awesome 💜",
+            "Roses are red, violets are blue, Welyo is better because of you!",
+            "We see you, we appreciate you, we're grateful for you!",
+            "Forget chocolates – you're the real treat around here! 💜",
+            "Great to have you here. Thanks for being part of Welyo!",
+            "Today we celebrate YOU. Thanks for all you bring to Welyo!"
+        ];
+        
+        let usedCards = [];
+        
+        function drawCard() {
+            const display = document.getElementById('cardDisplay');
+            
+            // Reset if all cards have been used
+            if (usedCards.length === cards.length) {
+                usedCards = [];
+            }
+            
+            // Get available cards
+            const availableCards = cards.filter((card, index) => !usedCards.includes(index));
+            
+            // Pick random card from available ones
+            const randomIndex = Math.floor(Math.random() * availableCards.length);
+            const selectedCard = availableCards[randomIndex];
+            
+            // Mark as used
+            const originalIndex = cards.indexOf(selectedCard);
+            usedCards.push(originalIndex);
+            
+            // Animate and display
+            display.classList.remove('animate');
+            setTimeout(() => {
+                display.innerHTML = `<p class="card-text">${selectedCard}</p>`;
+                display.classList.add('animate');
+            }, 100);
+        }
+    </script>
+</body>
+</html>
